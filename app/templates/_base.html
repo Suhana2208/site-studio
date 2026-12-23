@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.name }}{% if site.headline %}: {{ site.headline }}{% endif %}</title>
+<meta name="description" content="{{ site.intro }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.name }}">
+<meta property="og:description" content="{{ site.headline }}">
+<link rel="icon" href="data:image/svg+xml,{% filter urlencode %}<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='{{ colors.accent }}'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='{{ colors.on_accent }}'>{{ site.name|initials }}</text></svg>{% endfilter %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% block fonts %}{% endblock %}&amp;display=swap">
+<style>
+:root { {% for name, value in colors.items() %}--{{ name|replace("_", "-") }}: {{ value }}; {% endfor %}}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.55; overflow-wrap: break-word; overflow-x: clip; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+ul, ol { list-style: none; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: from-font; }
+button, input { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+/* Keeps content on a 1240px measure while backgrounds reach the edges of the screen. */
+.wide { padding-inline: max(clamp(16px, 4vw, 56px), calc(50vw - 620px)); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+[data-ask] { max-width: 100%; overflow-wrap: anywhere; }
+/* Most logos are drawn for a white page. */
+.plate { background: #fff; padding: 8px 12px; border-radius: 6px; }
+{% block style %}{% endblock %}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+{% if chat_url %}
+<script src="/chat.js" data-endpoint="{{ chat_url }}" data-name="{{ site.name }}" data-title="{{ "Ask about " ~ site.name|first_name if site.experience is defined else "Ask " ~ site.name }}" data-questions='{{ questions|tojson }}' defer></script>
+{% endif %}
+</body>
+</html>

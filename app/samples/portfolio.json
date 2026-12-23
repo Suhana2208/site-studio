@@ -1,0 +1,76 @@
+{
+  "name": "Meera Krishnan",
+  "headline": "Backend engineer for logistics and payments",
+  "intro": "I build the services behind parcel routes and merchant payments, mostly in Go and Python. I like taking something slow and fragile and making it boring.",
+  "about": "I have spent five years on systems that move parcels and money. At Parcelwise I rebuilt the service that assigns delivery routes, and before that I built the refunds ledger at Tarang Payments.\n\nI care about on-call rotas that let people sleep, migrations nobody notices, and helping engineers through their first years. Outside work I draw kolam patterns with code.",
+  "email": "meera.krishnan@example.com",
+  "phone": "+91 55500 01234",
+  "location": "Bengaluru, India",
+  "links": [
+    {"label": "GitHub", "url": "https://github.com/example-meera"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/example-meera"}
+  ],
+  "experience": [
+    {
+      "role": "Senior Backend Engineer", "organization": "Parcelwise Logistics", "location": "Bengaluru",
+      "start": "Mar 2023", "end": "Present",
+      "highlights": [
+        "Rebuilt the route-assignment service in Go, cutting p95 latency from 900 ms to 210 ms.",
+        "Led a team of 4 engineers moving 11 services from EC2 to Kubernetes with no customer downtime.",
+        "Designed an event pipeline on Kafka that handles 40 million parcel scans a day.",
+        "Runs the on-call programme; pages per week fell from 31 to 6 over one year."
+      ]
+    },
+    {
+      "role": "Software Engineer", "organization": "Tarang Payments", "location": "Chennai",
+      "start": "Jul 2020", "end": "Feb 2023",
+      "highlights": [
+        "Built the refunds ledger in Django and PostgreSQL, used by 1,200 merchants.",
+        "Wrote reconciliation jobs that reduced manual matching from 3 days to 4 hours.",
+        "Mentored 3 interns, two of whom joined the team full time."
+      ]
+    },
+    {
+      "role": "Software Engineering Intern", "organization": "Tarang Payments", "location": "Chennai",
+      "start": "Jan 2020", "end": "Jun 2020",
+      "highlights": ["Added UPI payment links to the merchant dashboard."]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Railway Seat Finder",
+      "summary": "A Telegram bot that watches for cancelled train seats and alerts travellers. 6,000 people use it.",
+      "tech": ["Python", "Redis"], "url": "https://github.com/example-meera/seat-finder"
+    },
+    {
+      "name": "Kolam Generator",
+      "summary": "Draws traditional kolam patterns from L-systems and exports them for printing.",
+      "tech": ["TypeScript", "SVG"], "url": "https://github.com/example-meera/kolam"
+    },
+    {
+      "name": "Ledger Lint",
+      "summary": "An open-source checker that finds unbalanced double-entry postings in SQL migrations.",
+      "tech": ["Python", "SQL"], "url": "https://github.com/example-meera/ledger-lint"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science", "institution": "NIT Tiruchirappalli",
+      "start": "2016", "end": "2020", "detail": "CGPA 8.7/10. Thesis on consistent hashing for uneven clusters."
+    }
+  ],
+  "achievements": [
+    {"title": "Certified Kubernetes Administrator (CKA)", "issuer": "Cloud Native Computing Foundation", "year": "2024"},
+    {"title": "Talk: Idempotency for people who are paged at 3 am", "issuer": "PyCon India", "year": "2023"}
+  ],
+  "skills": [
+    {"group": "Languages", "items": ["Python", "Go", "SQL", "TypeScript"]},
+    {"group": "Infrastructure", "items": ["Kubernetes", "Kafka", "PostgreSQL", "Redis", "AWS", "Terraform"]},
+    {"group": "Spoken languages", "items": ["English", "Tamil", "Kannada", "Hindi"]}
+  ],
+  "stats": [
+    {"value": "40 million", "label": "parcel scans handled a day"},
+    {"value": "210 ms", "label": "p95 latency, down from 900"},
+    {"value": "1,200", "label": "merchants on the refunds ledger"}
+  ]
+}

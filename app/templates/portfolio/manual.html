@@ -1,0 +1,143 @@
+{# A service manual: contents down the side, a spec table, and skills drawn as an exploded view. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts %}
+{% block fonts %}family=IBM+Plex+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500{% endblock %}
+{% block style %}
+body { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+nav { background: var(--soft); min-height: 100vh; }
+nav > div { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 32px 28px; }
+nav img { width: 84px; height: 84px; object-fit: cover; margin-bottom: 16px; }
+nav strong { display: block; font-size: 25px; line-height: 1.1; letter-spacing: -.02em; }
+nav p { margin-top: 6px; line-height: 1.4; }
+nav a { display: block; padding: 5px 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav > div > ul { margin-top: 28px; }
+nav > div > ul > li { border-top: 1px solid currentColor; padding: 7px 0; }
+nav > div > ul > li > a { font-weight: 700; }
+nav li li a { padding: 3px 0 3px 14px; font-size: 15px; line-height: 1.35; }
+main { padding: 32px clamp(16px, 5vw, 72px) 110px; max-width: 1000px; }
+h1 { font-size: clamp(38px, 5.4vw, 66px); letter-spacing: -.035em; margin-top: clamp(28px, 5vw, 60px); }
+h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; margin-bottom: 20px; }
+h3 { font-size: 20px; }
+section { padding-top: clamp(44px, 6vw, 72px); scroll-margin-top: 0; }
+.lead { font-size: 21px; line-height: 1.45; margin-top: 18px; max-width: 58ch; }
+.ask { padding: 0; }
+.ask h2 { font-size: 17px; letter-spacing: 0; margin-bottom: 8px; }
+.ask form { display: flex; border: 2px solid var(--ink); }
+.ask input { flex: 1; border: 0; background: none; padding: 13px 16px; }
+.ask form button { border: 0; background: var(--ink); color: var(--bg); font-weight: 700; padding: 0 22px; }
+.starters { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
+.starters button { border: 0; background: none; padding: 7px 0; font-size: 15px; text-align: left; text-decoration: underline; color: var(--muted); }
+dl { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); margin-top: 36px; border-top: 2px solid var(--ink); }
+dt, dd { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); }
+dt { font-weight: 700; }
+.about p { max-width: 66ch; }
+.about p + p { margin-top: 1em; }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 20px 0; border-top: 2px solid var(--ink); }
+.job > p { color: var(--muted); }
+.job ul { grid-column: 1 / -1; margin-top: 10px; }
+.job li { position: relative; padding-left: 22px; margin-top: 7px; max-width: 70ch; }
+.job li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; background: var(--soft); outline: 1.5px solid var(--ink); }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; }
+.modules article { border: 2px solid var(--ink); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.modules p { flex: 1; }
+.modules ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.modules li { font: 500 13.5px "IBM Plex Mono", Consolas, monospace; background: var(--soft); padding: 3px 8px; }
+.parts li { display: grid; grid-template-columns: 210px 1fr; min-height: 92px; align-items: center; }
+.parts svg { width: 190px; height: 104px; overflow: visible; }
+.parts li > div { position: relative; padding-left: 70px; }
+.parts li > div::before { content: ""; position: absolute; left: -28px; width: 84px; top: 50%; border-top: 1.5px solid var(--ink); }
+.parts .top { fill: var(--soft); } .parts .side { fill: var(--accent); } .parts path { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.notes li { padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+.notes li > span { color: var(--muted); }
+@media (max-width: 860px) {
+  body { display: block; }
+  nav { min-height: 0; } nav > div { position: static; max-height: none; padding: 24px 16px 14px; }
+  nav > div > ul { display: flex; gap: 20px; overflow-x: auto; margin-top: 14px; } nav > div > ul > li { border: 0; flex: none; } nav li ul { display: none; }
+}
+@media (max-width: 560px) {
+  .parts li { grid-template-columns: 116px 1fr; } .parts svg { width: 110px; height: 62px; } .parts li > div { padding-left: 40px; } .parts li > div::before { width: 52px; left: -20px; }
+  .job { grid-template-columns: 1fr; } dl { grid-template-columns: 104px minmax(0, 1fr); } .notes li { grid-template-columns: 1fr; gap: 0; }
+}
+dl:not(:has(dt)) { display: none; }
+{% endblock %}
+{% block body %}
+<nav aria-label="Contents">
+  <div>
+    {% if images.photo %}<img src="{{ images.photo }}" alt="">{% endif %}
+    <strong>{{ site.name }}</strong>
+    <p>{{ site.headline }}</p>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      {% if site.experience %}<li><a href="#experience">Experience</a><ul>{% for job in site.experience %}<li><a href="#job-{{ loop.index }}">{{ job.role or job.organization }}</a></li>{% endfor %}</ul></li>{% endif %}
+      {% if site.projects %}<li><a href="#projects">Projects</a><ul>{% for project in site.projects %}<li><a href="#project-{{ loop.index }}">{{ project.name }}</a></li>{% endfor %}</ul></li>{% endif %}
+      {% if site.skills %}<li><a href="#skills">Skills</a></li>{% endif %}
+      {% if site.education or site.achievements %}<li><a href="#education">Education</a></li>{% endif %}
+    </ul>
+  </div>
+</nav>
+<main>
+  {% if show_ask %}<section class="ask" id="ask">{{ ask("Ask about " ~ site.name|first_name, questions) }}</section>{% endif %}
+  <div id="overview">
+    <h1>{{ site.name }}</h1>
+    <p class="lead">{{ site.intro }}</p>
+    <dl>
+      {% if site.experience %}<dt>Current role</dt><dd>{{ [site.experience[0].role, site.experience[0].organization]|select|join(", ") }}</dd>{% endif %}
+      {% if site.location %}<dt>Based in</dt><dd>{{ site.location }}</dd>{% endif %}
+      {% for stat in site.stats %}<dt>{{ stat.value }}</dt><dd>{{ stat.label }}</dd>{% endfor %}
+      {% if site.email %}<dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>{% endif %}
+      {% if site.phone %}<dt>Phone</dt><dd><a href="tel:{{ site.phone|tel }}">{{ site.phone }}</a></dd>{% endif %}
+      {% for link in site.links %}<dt>{{ link.label }}</dt><dd><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.url|host }}</a></dd>{% endfor %}
+    </dl>
+  </div>
+  {% if site.about %}<section class="about"><h2>About</h2>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</section>{% endif %}
+  {% if site.experience %}
+  <section id="experience">
+    <h2>Experience</h2>
+    {% for job in site.experience %}
+    <article class="job" id="job-{{ loop.index }}">
+      <h3>{{ job.role or job.organization }}</h3><p>{{ job|dates }}</p>
+      <p>{{ [job.organization, job.location]|select|join(", ") }}</p>
+      <ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if site.projects %}
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="modules">
+      {% for project in site.projects %}
+      <article id="project-{{ loop.index }}">
+        <h3>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+        <p>{{ project.summary }}</p>
+        {% if project.tech %}<ul>{% for item in project.tech %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if site.skills %}
+  <section id="skills">
+    <h2>Skills, exploded view</h2>
+    <ul class="parts">
+      {% for group in site.skills %}
+      <li>
+        <svg viewBox="0 0 190 104" aria-hidden="true"><path class="side" d="M5 46 95 90 185 46v12L95 102 5 58z"/><path class="top" d="M95 2 185 46 95 90 5 46z"/>{% if loop.index is odd %}<path class="top" d="M95 24 140 46 95 68 50 46z"/>{% else %}<path d="M50 24 140 68M73 13l90 44" fill="none"/>{% endif %}</svg>
+        <div><h3>{{ group.group or "Skills" }}</h3><p>{{ group["items"]|join(", ") }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if site.education or site.achievements %}
+  <section id="education">
+    <h2>Education and certificates</h2>
+    <ul class="notes">
+      {% for study in site.education %}<li><span>{{ study|dates }}</span><div><h3>{{ study.degree or study.institution }}</h3><p>{{ [study.institution if study.degree, study.detail]|select|join(". ") }}</p></div></li>{% endfor %}
+      {% for award in site.achievements %}<li><span>{{ award.year }}</span><div><h3>{{ award.title }}</h3><p>{{ award.issuer }}</p></div></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,88 @@
+{# A tiled wall: one coloured tile per fact. Rows are flexible, so any number of tiles fills the width. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts %}
+{% block fonts %}family=Red+Hat+Display:wght@500;700;900&amp;family=Red+Hat+Text:wght@400;500;700{% endblock %}
+{% block style %}
+body { font-family: "Red Hat Text", "Segoe UI", sans-serif; --gap: clamp(8px, 1vw, 14px); padding: var(--gap); }
+h1, h2, h3, .big { font-family: "Red Hat Display", "Segoe UI", sans-serif; font-weight: 900; letter-spacing: -.03em; }
+.wall { max-width: 1360px; margin: 0 auto; display: grid; gap: var(--gap); }
+.course { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.tile { flex: 1 1 260px; border-radius: 26px; padding: clamp(22px, 2.4vw, 34px); background: var(--soft); }
+.accent { background: var(--accent); color: var(--on-accent); } .two { background: var(--two); } .three { background: var(--three); } .four { background: var(--four); }
+.w2 { flex: 2 1 460px; } .w3 { flex: 3 1 560px; }
+.hello { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: clamp(380px, 44vw, 560px); }
+h1 { font-size: clamp(46px, 7.6vw, 112px); line-height: .92; }
+.hello p { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.42; max-width: 46ch; }
+.hello .big { font-size: clamp(20px, 2vw, 27px); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 10px; }
+.face { flex: 2 1 320px; padding: 0; overflow: hidden; min-height: 300px; position: relative; }
+.face img, .face svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 14px; }
+h3 { font-size: 22px; line-height: 1.15; letter-spacing: -.015em; }
+.stat { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; flex-basis: 210px; }
+.stat .big { font-size: clamp(40px, 4.6vw, 66px); line-height: .92; } .stat p:last-child { font-weight: 500; }
+.now p + p { margin-top: 6px; } .now .big { font-size: 27px; line-height: 1.12; }
+.project { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; flex-basis: 300px; }
+.project h3 { font-size: 27px; margin-bottom: 10px; } .project > p { font-weight: 700; font-size: 15.5px; }
+.jobs li.job + li.job { margin-top: 24px; } .job h3 + p { font-weight: 500; opacity: .82; margin-bottom: 8px; }
+.job ul li { position: relative; padding-left: 20px; margin-top: 5px; } .job ul li::before { content: ""; position: absolute; left: 0; top: .52em; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+.plain li + li { margin-top: 16px; }
+.stack { flex: 2 1 400px; display: flex; flex-direction: column; gap: var(--gap); } .stack .tile { flex: 1 0 auto; }
+.about p + p { margin-top: .9em; } .about p { font-size: 18.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; } .chips li { background: color-mix(in srgb, var(--bg) 62%, transparent); border-radius: 9px; padding: 5px 12px; font-weight: 500; } .skillset + .skillset { margin-top: 18px; } .skillset h3 { font-size: 17px; margin-bottom: 8px; letter-spacing: 0; }
+.ask form { display: flex; background: var(--bg); border-radius: 16px; padding: 6px; } .ask input { flex: 1; border: 0; background: none; padding: 12px 14px; }
+.ask form button { border: 0; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: 0 22px; }
+.starters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .starters button { border: 0; border-radius: 11px; background: var(--bg); padding: 10px 15px; text-align: left; font-weight: 500; }
+footer ul { display: flex; flex-wrap: wrap; gap: 10px 30px; font-weight: 700; font-size: 19px; } footer { padding-bottom: 34px; }
+{% endblock %}
+{% block body %}
+{% set tints = ["two", "three", "four"] %}
+<main class="wall">
+  <header class="course">
+    <div class="tile accent w3 hello">
+      <h1>{{ site.name }}</h1>
+      <div><p class="big">{{ site.headline }}</p><p>{{ site.intro }}</p></div>
+    </div>
+    <div class="tile three face">
+      {% if images.photo %}<img src="{{ images.photo }}" alt="{{ site.name }}">{% else %}
+      {# With no photo, tile a pattern that depends on the name, so everyone's is their own. #}
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {% set seed = site.name|length %}
+        {% for row in range(4) %}{% for column in range(4) %}
+        {% set turn = (row * 5 + column * 3 + seed * (column + 1)) % 4 %}{% set shape = (row * 3 + column * (seed % 5 + 1)) % 3 %}
+        <g transform="translate({{ column * 100 }} {{ row * 100 }}) rotate({{ turn * 90 }} 50 50)"><rect width="100.5" height="100.5" fill="var(--{{ ["three", "two", "four", "soft"][(row + column * 2 + seed) % 4] }})"/>
+        {% if shape == 0 %}<path d="M0 0h100A100 100 0 0 1 0 100z" fill="var(--accent)"/>{% elif shape == 1 %}<path d="M0 0a50 50 0 0 0 100 0zM0 100a50 50 0 0 1 100 0z" fill="var(--ink)"/>{% else %}<circle cx="50" cy="50" r="32" fill="var(--accent)"/><circle cx="50" cy="50" r="13" fill="var(--soft)"/>{% endif %}</g>
+        {% endfor %}{% endfor %}
+      </svg>{% endif %}
+    </div>
+  </header>
+  <div class="course">
+    {% if site.experience %}{% set job = site.experience[0] %}<div class="tile two now"><h2>Now</h2><p class="big">{{ job.role or job.organization }}</p><p>{{ [job.organization if job.role, job.location]|select|join(", ") }}</p></div>{% endif %}
+    {% if show_ask %}<section class="tile w2 ask" id="ask">{{ ask("Ask about " ~ site.name|first_name, questions) }}</section>{% endif %}
+    {% if site.location and not site.experience %}<div class="tile two now"><h2>Based in</h2><p class="big">{{ site.location }}</p></div>{% endif %}
+  </div>
+  {% if site.stats %}<div class="course">{% for stat in site.stats %}<div class="tile stat {{ tints[loop.index % 3] }}"><p class="big">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}</div>{% endif %}
+  <div class="course">
+    {% if site.experience %}
+    <section class="tile w3"><h2>Experience</h2><ul class="jobs">{% for job in site.experience %}<li class="job"><h3>{{ job.role or job.organization }}</h3><p>{{ [job.organization if job.role, job|dates]|select|join(", ") }}</p><ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul></li>{% endfor %}</ul></section>
+    {% endif %}
+    {% if site.about or site.skills %}
+    <div class="stack">
+      {% if site.about %}<section class="tile four about"><h2>About</h2>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</section>{% endif %}
+      {% if site.skills %}<section class="tile three"><h2>Skills</h2>{% for group in site.skills %}<div class="skillset">{% if group.group %}<h3>{{ group.group }}</h3>{% endif %}<ul class="chips">{% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endfor %}</section>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% if site.projects %}
+  <div class="course">
+    {% for project in site.projects %}
+    <article class="tile project {{ tints[loop.index0 % 3] }}"><div><h3>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3><p>{{ project.summary }}</p></div><p>{{ project.tech|join(", ") }}</p></article>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="course">
+    {% if site.education %}<section class="tile plain"><h2>Education</h2><ul>{% for study in site.education %}<li><h3>{{ study.degree or study.institution }}</h3><p>{{ [study.institution if study.degree, study|dates]|select|join(", ") }}</p><p>{{ study.detail }}</p></li>{% endfor %}</ul></section>{% endif %}
+    {% if site.achievements %}<section class="tile two plain"><h2>Recognition</h2><ul>{% for award in site.achievements %}<li><h3>{{ award.title }}</h3><p>{{ [award.issuer, award.year]|select|join(", ") }}</p></li>{% endfor %}</ul></section>{% endif %}
+  </div>
+  {% if reachable %}<footer class="tile accent"><h2>Get in touch</h2><ul>{{ contacts(site) }}{% if site.location %}<li>{{ site.location }}</li>{% endif %}</ul></footer>{% endif %}
+</main>
+{% endblock %}

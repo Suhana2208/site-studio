@@ -1,0 +1,63 @@
+{# One promise and somewhere to ask about it: the assistant sits in the hero, over the arcs of a launch. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts, directions %}
+{% set hero = images.photo or (images.gallery[0] if images.gallery else "") %}
+{% set gallery = images.gallery if (images.photo or show_ask) else images.gallery[1:] %}
+{% block fonts %}family=Gabarito:wght@500;700;800;900&amp;family=Instrument+Sans:wght@400;500;600;700{% endblock %}
+{% block style %}
+body { font-family: "Instrument Sans", "Segoe UI", sans-serif; }
+h1, h2, h3, .figure, .brand { font-family: Gabarito, "Segoe UI", sans-serif; font-weight: 800; letter-spacing: -.03em; }
+header { position: relative; overflow: hidden; padding-block: 22px clamp(56px, 7vw, 108px); }
+.arcs { position: absolute; right: 0; bottom: 0; width: clamp(420px, 64vw, 1040px); max-width: none; fill: none; stroke: var(--accent); }
+header > :not(.arcs) { position: relative; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px; } .brand { font-size: 26px; display: flex; align-items: center; gap: 12px; } .brand img { max-height: 46px; width: auto; } nav a { font-weight: 700; }
+.pitch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(28px, 5vw, 76px); align-items: center; padding-top: clamp(40px, 6vw, 92px); }
+h1 { font-size: clamp(44px, 6.7vw, 100px); line-height: .93; letter-spacing: -.045em; } .pitch > div > p { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; margin-top: 24px; max-width: 46ch; }
+.card { background: var(--soft); border-radius: 30px; padding: clamp(22px, 2.6vw, 34px); box-shadow: 0 34px 60px -30px color-mix(in srgb, var(--ink) 60%, transparent); } .card h2 { font-size: 31px; line-height: 1.04; margin-bottom: 8px; }
+.card form { display: flex; margin-top: 18px; background: var(--bg); border-radius: 99px; padding: 6px; } .card input { flex: 1; border: 0; background: none; padding: 12px 18px; border-radius: 99px; } .card form button { border: 0; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 700; padding: 0 24px; }
+.starters { display: grid; gap: 8px; margin-top: 14px; } .starters button { width: 100%; border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent); background: none; border-radius: 18px; padding: 10px 18px; text-align: left; font-weight: 500; } .starters button:hover { border-color: var(--ink); }
+.photo { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 30px; }
+.stats { background: var(--ink); color: var(--bg); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px clamp(28px, 5vw, 72px); padding-block: clamp(34px, 4vw, 60px); } .stats .figure { font-size: clamp(46px, 5.2vw, 80px); line-height: .95; } .stats p + p { margin-top: 6px; }
+section { padding-block: clamp(60px, 8vw, 124px) 0; } h2 { font-size: clamp(36px, 5vw, 74px); line-height: .96; margin-bottom: clamp(22px, 3vw, 44px); letter-spacing: -.04em; } h3 { font-size: clamp(24px, 2.2vw, 31px); line-height: 1.06; }
+.offers { display: flex; flex-wrap: wrap; gap: 16px; } .offers article { flex: 1 1 max(280px, 100% / var(--columns) - 16px); background: var(--soft); border-radius: 30px; padding: clamp(24px, 3vw, 42px); min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; } .offers article:first-child { background: var(--accent); color: var(--on-accent); } .offers h3 { font-size: clamp(28px, 2.9vw, 42px); } .offers p { max-width: 50ch; }
+.climb { position: relative; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); margin-top: 90px; } .climb svg { position: absolute; left: 13px; top: 0; width: 100%; height: calc(var(--steps) * 90px); overflow: visible; } .climb article { position: relative; margin-top: calc((var(--steps) - var(--step)) * 90px); padding-right: clamp(24px, 4vw, 60px); } .climb article p { margin-top: 10px; }
+.plain { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px clamp(24px, 4vw, 60px); } .plain p { margin-top: 10px; }
+.climb i { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 7px solid var(--accent); margin-bottom: 18px; }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(28px, 5vw, 80px); } .about div p { font-size: 20px; } .about p + p { margin-top: 1em; }
+.rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(28px, 5vw, 80px); padding-block: 24px; border-top: 3px solid var(--ink); } .rows p { font-size: 18px; } .rows .role { font-weight: 600; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 36px; } .shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 26px; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 40px clamp(28px, 5vw, 80px); } .quotes blockquote { font: 700 clamp(25px, 2.7vw, 38px)/1.12 Gabarito, sans-serif; letter-spacing: -.02em; } .quotes figcaption { margin-top: 16px; font-weight: 600; } .quotes span { display: block; font-weight: 400; color: var(--muted); }
+footer { background: var(--accent); color: var(--on-accent); margin-top: clamp(64px, 9vw, 130px); padding-block: clamp(48px, 7vw, 104px) 110px; } footer p { font: 800 clamp(38px, 6.6vw, 100px)/.95 Gabarito, sans-serif; letter-spacing: -.045em; } footer ul { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 30px; font-size: 19px; font-weight: 600; }
+@media (max-width: 860px) { .pitch, .about, .rows li { grid-template-columns: minmax(0, 1fr); } .climb { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 0; } .climb svg { display: none; } .climb article { margin: 0; padding: 0; } .arcs { opacity: .28; } }
+{% endblock %}
+{% block body %}
+<header class="wide">
+  <svg class="arcs" viewBox="0 0 1000 720" aria-hidden="true">{% for ring in range(6) %}<circle cx="1000" cy="720" r="{{ 170 + ring * 100 }}" stroke-width="{{ 68 - ring * 11 }}"/>{% endfor %}</svg>
+  <nav><span class="brand">{% if images.logo %}<img{{ ' class="plate"'|safe if dark }} src="{{ images.logo }}" alt="">{% endif %}{{ site.name }}</span>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% elif site.phone %}<a href="tel:{{ site.phone|tel }}">{{ site.phone }}</a>{% endif %}</nav>
+  <div class="pitch">
+    <div><h1>{{ site.headline or site.name }}</h1><p>{{ site.intro }}</p></div>
+    {% if show_ask %}<div class="card" id="ask">{{ ask("Ask " ~ site.name, questions, "An AI assistant answers from our company information.") }}</div>
+    {% elif hero %}<img class="photo" src="{{ hero }}" alt="">{% endif %}
+  </div>
+</header>
+<main>
+  {% if site.stats %}<div class="stats wide">{% for stat in site.stats %}<div><p class="figure">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}</div>{% endif %}
+  {% if site.services %}<section class="wide"><h2>What you get</h2><div class="offers" style="--columns: {{ 2 if site.services|length in (1, 2, 4) else 3 }}">{% for service in site.services %}<article><h3>{{ service.name }}</h3><p>{{ service.description }}</p></article>{% endfor %}</div></section>{% endif %}
+  {% if site.strengths %}
+  <section class="wide"><h2>Why it works</h2>
+    {% set steps = site.strengths|length %}
+    <div class="{{ "climb" if steps in (2, 3, 4) else "plain" }}" style="--steps: {{ steps }}">{% if steps in (2, 3, 4) %}<svg viewBox="0 0 {{ steps }} {{ steps * 90 }}" preserveAspectRatio="none" aria-hidden="true"><path d="M0 {{ (steps - 1) * 90 + 13 }}L{{ steps }} -77" fill="none" stroke="var(--accent)" stroke-width="7" vector-effect="non-scaling-stroke"/></svg>{% endif %}{% for item in site.strengths %}<article style="--step: {{ loop.index }}">{% if steps in (2, 3, 4) %}<i></i>{% endif %}<h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if site.about %}<section class="about wide"><h2>About us</h2><div>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div></section>{% endif %}
+  {% if site.work or gallery %}
+  <section class="wide"><h2>In use</h2>
+    {% if gallery %}<div class="shots">{% for picture in gallery %}<img src="{{ picture }}" alt="" loading="lazy">{% endfor %}</div>{% endif %}
+    <ul class="rows">{% for item in site.work %}<li><h3>{{ item.name }}</h3><p>{{ item.summary }}</p></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if site.testimonials %}<section class="quotes wide">{% for item in site.testimonials %}<figure><blockquote>{{ item.quote }}</blockquote><figcaption>{{ item.name }}<span>{{ item.role }}</span></figcaption></figure>{% endfor %}</section>{% endif %}
+  {% if site.team %}<section class="wide"><h2>Team</h2><ul class="rows">{% for person in site.team %}<li><div><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p></div><p>{{ person.bio }}</p></li>{% endfor %}</ul></section>{% endif %}
+</main>
+<footer class="wide"><p>{% if site.email %}<a href="mailto:{{ site.email }}">Talk to us</a>{% else %}{{ site.name }}{% endif %}</p><ul>{{ contacts(site) }}{% if site.location %}<li><a href="{{ directions(site) }}" target="_blank" rel="noopener">{{ site.location }}</a></li>{% endif %}{% if site.hours %}<li>{{ site.hours }}</li>{% endif %}</ul></footer>
+{% endblock %}

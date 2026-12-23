@@ -1,0 +1,42 @@
+{
+  "name": "Varsha Rainworks",
+  "headline": "Rainwater harvesting for homes, schools and factories",
+  "intro": "We design, install and look after systems that catch the rain on your roof, clean it and store it, so you buy fewer tankers and refill the ground beneath you.",
+  "about": "Varsha Rainworks began in 2012, when two civil engineers fitted a filter and a tank to their own housing society after a summer of paying for tankers. Neighbours asked for the same, and then a school did.\n\nToday we are 26 engineers, plumbers and technicians working across Maharashtra. We survey before we sell, and if harvesting will not pay for itself within eight years we tell you so.",
+  "email": "hello@varsharainworks.example",
+  "phone": "+91 55500 04567",
+  "location": "14 Canal Road, Kothrud, Pune 411038",
+  "links": [{"label": "Website", "url": "https://www.varsharainworks.example"}],
+  "hours": "Monday to Saturday, 9:30 am to 6:30 pm",
+  "services": [
+    {"name": "Site survey and rainfall study", "description": "A two-day visit that measures your roof, soil and water use, and ends in a written estimate of the litres you can collect each year."},
+    {"name": "Rooftop harvesting systems", "description": "Gutters, first-flush diverters, filters and storage tanks from 2,000 to 200,000 litres, installed by our own crew."},
+    {"name": "Borewell and ground recharge", "description": "Recharge pits and shafts that send clean overflow back into the aquifer and bring failing borewells back into use."},
+    {"name": "Annual maintenance", "description": "Two visits a year, before and after the monsoon, to clean filters, test water quality and repair leaks."}
+  ],
+  "strengths": [
+    {"title": "Rainfall data for your roof", "description": "Estimates use 30 years of local rainfall records, not a rule of thumb."},
+    {"title": "Five-year workmanship warranty", "description": "If a joint, filter housing or gutter we fitted fails within five years, we replace it free."},
+    {"title": "One crew, start to finish", "description": "The people who survey your site also install the system and maintain it."}
+  ],
+  "stats": [
+    {"value": "420", "label": "systems installed"},
+    {"value": "38 million", "label": "litres collected a year"},
+    {"value": "26", "label": "engineers and technicians"},
+    {"value": "91%", "label": "of customers renew maintenance"}
+  ],
+  "work": [
+    {"name": "Sahyadri Heights housing society", "summary": "A 90,000-litre system for 144 flats. The society stopped buying tankers from July to December in its first year."},
+    {"name": "Nandanvan School, Satara", "summary": "Harvesting and recharge for a campus of 1,100 pupils, with a glass-sided filter the science classes use for lessons."},
+    {"name": "Shirwal foundry", "summary": "Roof collection over 6,500 square metres that now supplies a third of the plant's cooling water."}
+  ],
+  "team": [
+    {"name": "Ishaan Deshmukh", "role": "Co-founder and lead designer", "bio": "Civil engineer who still does the first survey on every project above 50,000 litres."},
+    {"name": "Farida Merchant", "role": "Co-founder and operations head", "bio": "Runs the installation crews and the monsoon maintenance calendar."},
+    {"name": "Tenzin Dolma", "role": "Water quality lead", "bio": "Tests every system before handover."}
+  ],
+  "testimonials": [
+    {"quote": "They told us which half of the roof was not worth doing. That is when we decided to trust them.", "name": "Leela Joshi", "role": "Secretary, Sahyadri Heights"},
+    {"quote": "The borewell that ran dry every March has had water for three summers now.", "name": "Prakash Nair", "role": "Principal, Nandanvan School"}
+  ]
+}

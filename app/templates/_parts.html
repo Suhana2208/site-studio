@@ -1,0 +1,25 @@
+{# Shared pieces of markup. Each template styles them itself. #}
+
+{% macro ask(title, questions, note="") %}
+<h2>{{ title }}</h2>
+{% if note %}<p>{{ note }}</p>{% endif %}
+<form data-ask-form>
+  <input name="question" aria-label="Your question" placeholder="Type a question" maxlength="400" autocomplete="off" required>
+  <button>Ask</button>
+</form>
+<ul class="starters">
+  {% for question in questions %}
+  <li><button type="button" data-ask="{{ question }}">{{ question }}</button></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro contacts(site) %}
+{% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+{% if site.phone %}<li><a href="tel:{{ site.phone|tel }}">{{ site.phone }}</a></li>{% endif %}
+{% for link in site.links %}
+<li><a href="{{ link.url }}" target="_blank" rel="me noopener">{{ link.label }}</a></li>
+{% endfor %}
+{% endmacro %}
+
+{% macro directions(site) %}https://www.google.com/maps/search/?api=1&amp;query={{ (site.name ~ ", " ~ site.location)|urlencode }}{% endmacro %}

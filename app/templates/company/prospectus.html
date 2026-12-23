@@ -1,0 +1,67 @@
+{# An engraved certificate: a guilloche rosette and borders drawn from rotated ellipses, with book type. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts, directions %}
+{% set gallery = ([images.photo] if images.photo else []) + images.gallery %}
+{% macro rosette() %}
+<svg class="rosette" viewBox="-260 -260 520 520" aria-hidden="true">{% for turn in range(40) %}<ellipse rx="236" ry="92" transform="rotate({{ turn * 4.5 }})"/>{% endfor %}{% for turn in range(36) %}<circle r="74" transform="rotate({{ turn * 10 }}) translate(70)"/>{% endfor %}<circle r="250"/><circle r="243"/><circle r="257"/></svg>
+{% endmacro %}
+{% macro border(id) %}
+<svg class="border" height="26" width="100%" aria-hidden="true"><defs><pattern id="{{ id }}" width="52" height="26" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width=".9">{% for dip in range(3, 14, 2) %}<path d="M0 13q13-{{ dip * 2 }} 26 0t26 0M0 13q13 {{ dip * 2 }} 26 0t26 0"/>{% endfor %}</g></pattern></defs><rect width="100%" height="26" fill="url(#{{ id }})"/></svg>
+{% endmacro %}
+{% block fonts %}family=Libre+Caslon+Display&amp;family=Libre+Caslon+Text:ital@0;1&amp;family=Public+Sans:wght@400;500;600;700{% endblock %}
+{% block style %}
+body { font-family: "Public Sans", "Segoe UI", sans-serif; }
+h1, h2, .figure { font-family: "Libre Caslon Display", "Times New Roman", serif; font-weight: 400; letter-spacing: -.02em; }
+h3, blockquote { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; }
+.border { color: var(--accent); }
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); min-height: min(86svh, 780px); }
+.hero > div:first-child { padding: clamp(36px, 6vw, 92px) clamp(20px, 5vw, 72px) clamp(36px, 6vw, 92px) max(clamp(16px, 4vw, 56px), calc(50vw - 620px)); display: flex; flex-direction: column; justify-content: center; }
+.logo { max-height: 72px; width: auto; align-self: flex-start; margin-bottom: 26px; }
+h1 { font-size: clamp(50px, 7.4vw, 112px); line-height: .94; }
+.headline { font: 400 clamp(21px, 2vw, 28px)/1.35 "Libre Caslon Text", Georgia, serif; margin-top: 22px; color: var(--accent); }
+.lead { font-size: 19px; margin-top: 16px; max-width: 54ch; }
+.hero ul { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; font-weight: 600; }
+.seal { background: var(--accent); color: var(--on-accent); position: relative; display: grid; place-items: center; overflow: hidden; min-height: 340px; }
+.rosette { fill: none; stroke: currentColor; stroke-width: .75; }
+.seal .rosette { position: absolute; width: min(118%, 760px); max-width: none; }
+.seal b { position: relative; width: clamp(110px, 13vw, 176px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font: 400 clamp(46px, 5.6vw, 78px)/1 "Libre Caslon Display", serif; letter-spacing: -.04em; box-shadow: 0 0 0 1.5px currentColor, 0 0 0 7px var(--accent), 0 0 0 8.5px currentColor; }
+.stats { background: var(--soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px clamp(28px, 5vw, 72px); padding-block: clamp(34px, 4vw, 58px); } .stats .figure { font-size: clamp(48px, 5vw, 76px); line-height: 1; color: var(--accent); } .stats p + p { margin-top: 6px; }
+section { padding-block: clamp(56px, 7vw, 108px) 0; } h2 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1; margin-bottom: clamp(20px, 2.6vw, 36px); } h3 { font-size: clamp(21px, 1.8vw, 25px); line-height: 1.25; }
+.aside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px clamp(28px, 5vw, 80px); } .prose { font-size: 19px; max-width: 64ch; } .prose p + p { margin-top: 1em; }
+.lines li { padding-block: 20px; border-top: 1px solid var(--accent); } .lines li:last-child { border-bottom: 1px solid var(--accent); } .lines p { margin-top: 6px; max-width: 66ch; }
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 34px clamp(24px, 4vw, 60px); } .cells p { margin-top: 8px; } .cells .role { font-weight: 600; margin-top: 2px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-bottom: 38px; } .shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.quotes { display: grid; gap: clamp(36px, 4vw, 56px); text-align: center; justify-items: center; } .quotes blockquote { font-size: clamp(24px, 2.8vw, 38px); line-height: 1.3; font-style: italic; max-width: 30em; } .quotes figcaption { margin-top: 16px; font-weight: 600; } .quotes span { font-weight: 400; color: var(--muted); }
+.ask > div { background: var(--soft); padding: clamp(28px, 4vw, 60px); } .ask h2 { margin-bottom: 8px; } .ask form { display: flex; margin-top: 20px; border: 1.5px solid var(--accent); background: var(--bg); } .ask input { flex: 1; border: 0; background: none; padding: 16px 18px; } .ask form button { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: 0 30px; }
+.starters { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 12px; } .starters button { border: 0; background: none; padding: 8px 0; text-align: left; text-decoration: underline; }
+main { padding-bottom: clamp(56px, 7vw, 108px); }
+footer { background: var(--accent); color: var(--on-accent); position: relative; overflow: hidden; padding-block: clamp(44px, 6vw, 84px) 110px; } footer .rosette { position: absolute; right: -130px; top: -90px; width: 620px; max-width: none; opacity: .5; } footer > :not(.rosette) { position: relative; } footer h2 { max-width: 12em; } footer li { padding-block: 5px; font-size: 19px; background: var(--accent); width: fit-content; }
+@media (max-width: 860px) { .hero, .aside { grid-template-columns: minmax(0, 1fr); } .hero { min-height: 0; } .seal .rosette { width: 560px; } }
+{% endblock %}
+{% block body %}
+<header class="hero">
+  <div>
+    {% if images.logo %}<img class="logo" src="{{ images.logo }}" alt="">{% endif %}
+    <h1>{{ site.name }}</h1><p class="headline">{{ site.headline }}</p><p class="lead">{{ site.intro }}</p><ul>{{ contacts(site) }}</ul>
+  </div>
+  <div class="seal">{{ rosette() }}<b aria-hidden="true">{{ site.name|initials }}</b></div>
+</header>
+{{ border("top") }}
+<main>
+  {% if site.stats %}<div class="stats wide">{% for stat in site.stats %}<div><p class="figure">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}</div>{% endif %}
+  {% if site.about %}<section class="aside wide"><h2>About the firm</h2><div class="prose">{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div></section>{% endif %}
+  {% if site.services %}<section class="aside wide"><h2>Services</h2><ul class="lines">{% for service in site.services %}<li><h3>{{ service.name }}</h3><p>{{ service.description }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if site.strengths %}<section class="wide"><h2>What you can rely on</h2><div class="cells">{% for item in site.strengths %}<article><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>{% endfor %}</div></section>{% endif %}
+  {% if site.testimonials %}<section class="quotes wide">{% for item in site.testimonials %}<figure><blockquote>{{ item.quote }}</blockquote><figcaption>{{ item.name }} <span>{{ item.role }}</span></figcaption></figure>{% endfor %}</section>{% endif %}
+  {% if site.work or gallery %}
+  <section class="wide"><h2>Examples of our work</h2>
+    {% if gallery %}<div class="shots">{% for picture in gallery %}<img src="{{ picture }}" alt="" loading="lazy">{% endfor %}</div>{% endif %}
+    <div class="cells">{% for item in site.work %}<article><h3>{{ item.name }}</h3><p>{{ item.summary }}</p></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if site.team %}<section class="wide"><h2>People</h2><div class="cells">{% for person in site.team %}<article><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p><p>{{ person.bio }}</p></article>{% endfor %}</div></section>{% endif %}
+  {% if show_ask %}<section class="ask wide" id="ask"><div>{{ ask("Ask a question", questions, "An AI assistant answers from our company information.") }}</div></section>{% endif %}
+</main>
+{{ border("bottom") }}
+<footer class="wide">{{ rosette() }}<h2>{{ site.name }}</h2><ul>{% if site.location %}<li><a href="{{ directions(site) }}" target="_blank" rel="noopener">{{ site.location }}</a></li>{% endif %}{% if site.hours %}<li>{{ site.hours }}</li>{% endif %}{{ contacts(site) }}</ul></footer>
+{% endblock %}

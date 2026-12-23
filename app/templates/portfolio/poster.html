@@ -1,0 +1,101 @@
+{# A wall poster: the name as large as the screen allows, over flat fields of colour. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts %}
+{% set words = site.name.split() %}
+{% set longest = words|map("length")|max if words else 8 %}
+{% block fonts %}family=Anton&amp;family=Instrument+Sans:wght@400;500;600;700{% endblock %}
+{% block style %}
+:root { --name: min({{ (200 / [longest, 5]|max)|round(1) }}vw, {{ (2500 / [longest, 5]|max)|round }}px, {{ ((58 if images.photo else 78) / [words|length, 1]|max)|round }}svh); }
+body { font-family: "Instrument Sans", "Segoe UI", sans-serif; font-weight: 500; }
+h1, h2, .huge { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .98; }
+header { position: relative; overflow: hidden; min-height: min(100svh, 1000px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-block: 24px 36px; }
+.disc { position: absolute; right: -9vw; top: 9%; width: min(56vw, 720px); aspect-ratio: 1; border-radius: 50%; background: var(--disc, var(--soft)); }
+header > :not(.disc) { position: relative; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; font-weight: 700; }
+.top ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+h1 { font-size: var(--name); line-height: .94; margin-left: -.03em; }
+h1 span { display: block; }
+.pitch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 48px; align-items: end; }
+.pitch .huge { font-size: clamp(24px, 3vw, 42px); line-height: 1.08; }
+.pitch p:last-child { font-size: 19px; max-width: 46ch; }
+.pitch img { width: clamp(170px, 20vw, 270px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+.pitch:has(img) { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+header:has(.pitch img) .disc { width: min(46vw, 590px); }
+section { padding-block: clamp(48px, 7vw, 104px); }
+h2 { font-size: clamp(44px, 8vw, 116px); margin-bottom: clamp(24px, 3vw, 44px); }
+.pale { background: var(--soft); color: var(--on-soft, var(--ink)); }
+.dark { background: var(--accent); color: var(--on-accent); }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; }
+.about div { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; } .about p + p { margin-top: .9em; }
+.job { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 12px 48px; padding-block: 26px; border-top: 4px solid currentColor; }
+.job .huge { font-size: clamp(32px, 4.8vw, 68px); }
+.job strong { font-size: 21px; line-height: 1.25; display: block; } .job strong + p { margin-bottom: 14px; }
+.job li { margin-top: 8px; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 clamp(24px, 3vw, 44px); }
+.sheets article { border-top: 4px solid currentColor; padding-block: 18px 34px; }
+.sheets h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.02; margin-bottom: 12px; }
+.sheets a { text-decoration: none; } .sheets a:hover { text-decoration: underline; }
+.sheets p + p { margin-top: 10px; font-weight: 700; }
+.figures { display: flex; flex-wrap: wrap; gap: 24px clamp(32px, 5vw, 84px); padding-block: clamp(32px, 4vw, 60px); }
+.figures .huge { font-size: clamp(54px, 8.4vw, 122px); margin-bottom: .14em; }
+.run { font-size: clamp(32px, 5.2vw, 76px); line-height: 1.12; }
+.run span:not(:last-child)::after { content: " / "; opacity: .45; }
+.study li { padding-block: 16px; border-top: 2px solid currentColor; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; } .study strong { font-size: 20px; }
+.ask form { display: flex; border-bottom: 5px solid currentColor; }
+.ask input { flex: 1; border: 0; background: none; padding: 10px 0; font-size: clamp(21px, 3vw, 38px); font-weight: 600; } .ask input::placeholder { color: inherit; opacity: .6; } .ask input:focus { outline: none; } .ask form:focus-within { outline: 3px solid currentColor; outline-offset: 6px; }
+.ask form button { border: 0; background: none; font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-size: clamp(24px, 3vw, 40px); padding: 0 6px 0 20px; }
+.starters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.starters button { border: 2px solid currentColor; border-radius: 99px; background: none; padding: 9px 18px; font-weight: 600; text-align: left; }
+footer { padding-block: clamp(40px, 6vw, 84px) 110px; }
+footer .huge { font-size: clamp(26px, 6.4vw, 92px); overflow-wrap: anywhere; text-transform: none; }
+footer ul { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-weight: 700; }
+@media (max-width: 760px) { header:has(.pitch img) .disc { width: 92vw; } .about, .job, .pitch, .pitch:has(img) { grid-template-columns: minmax(0, 1fr); } .disc { width: 92vw; right: -30vw; top: 24%; } header { min-height: min(86svh, 780px); } }
+{% endblock %}
+{% block body %}
+<header class="wide">
+  <div class="disc"></div>
+  <div class="top"><p>{{ site.location }}</p><ul>{{ contacts(site) }}</ul></div>
+  <h1>{% for word in words %}<span>{{ word }}</span> {% endfor %}</h1>
+  <div class="pitch">{% if images.photo %}<img src="{{ images.photo }}" alt="{{ site.name }}">{% endif %}<p class="huge">{{ site.headline }}</p><p>{{ site.intro }}</p></div>
+</header>
+<main>
+  {% if site.about %}<section class="about pale wide"><h2>About</h2><div>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div></section>{% endif %}
+  {% if site.stats %}<section class="figures dark wide" aria-label="Results">{% for stat in site.stats %}<div><p class="huge">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}</section>{% endif %}
+  {% if site.experience %}
+  <section class="wide">
+    <h2>Work</h2>
+    {% for job in site.experience %}
+    <article class="job">
+      <h3 class="huge">{{ job.organization or job.role }}</h3>
+      <div><strong>{{ job.role if job.organization }}</strong><p>{{ [job|dates, job.location]|select|join(", ") }}</p><ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul></div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if site.projects %}
+  <section class="pale wide">
+    <h2>Projects</h2>
+    <div class="sheets">
+      {% for project in site.projects %}
+      <article><h3>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3><p>{{ project.summary }}</p>{% if project.tech %}<p>{{ project.tech|join(", ") }}</p>{% endif %}</article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% if site.skills %}<section class="wide"><h2>Skills</h2><p class="huge run">{% for group in site.skills %}{% for item in group["items"] %}<span>{{ item }}</span>{% endfor %}{% endfor %}</p></section>{% endif %}
+  {% if site.education or site.achievements %}
+  <section class="study pale wide">
+    <h2>{{ "Study" if site.education else "Awards" }}</h2>
+    <ul>
+      {% for study in site.education %}<li><div><strong>{{ study.degree or study.institution }}</strong><p>{{ [study.institution if study.degree, study.detail]|select|join(". ") }}</p></div><p>{{ study|dates }}</p></li>{% endfor %}
+      {% for award in site.achievements %}<li><div><strong>{{ award.title }}</strong><p>{{ award.issuer }}</p></div><p>{{ award.year }}</p></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if show_ask %}<section class="ask dark wide" id="ask">{{ ask("Ask about " ~ site.name|first_name, questions) }}</section>{% endif %}
+</main>
+<footer class="wide">
+  <p class="huge">{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}{{ site.name }}{% endif %}</p>
+  <ul>{{ contacts(site) }}</ul>
+</footer>
+{% endblock %}

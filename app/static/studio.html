@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5b4f'/%3E%3Cpath d='M8 7h16v18H8z' fill='%23fff'/%3E%3Cpath d='M8 7h16v6H8z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/studio.css">
+<script src="/studio.js" type="module"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#/">Site Studio</a>
+  <p id="engine"></p>
+</header>
+<main id="view" tabindex="-1"></main>
+<p id="toast" role="status" hidden></p>
+<dialog id="confirm"><form method="dialog"><h2></h2><p></p><menu><button value="">Cancel</button><button class="danger" value="yes"></button></menu></form></dialog>
+
+<template id="start-view">
+  <div class="start">
+    <form class="sheet maker" novalidate>
+      <fieldset class="switch">
+        <legend class="hidden">What to make</legend>
+        <label><input type="radio" name="kind" value="portfolio"><span>Portfolio</span></label>
+        <label><input type="radio" name="kind" value="company"><span>Company website</span></label>
+      </fieldset>
+      <h1></h1>
+      <div class="drop">
+        <input class="hidden" type="file" id="files" multiple>
+        <label for="files"><strong></strong><span></span></label>
+      </div>
+      <ul class="chosen"></ul>
+      <button class="link sample" type="button"></button>
+      <label class="field"><span class="name-label"></span><input name="name" maxlength="120" autocomplete="off"></label>
+      <label class="field"><span>Links</span><input name="links" autocomplete="off"></label>
+      <label class="field"><span>Anything to add</span><textarea name="notes" rows="3"></textarea></label>
+      <div class="pictures"></div>
+      <p class="note">The chatbot can repeat anything in these files. Leave out what visitors shouldn't know.</p>
+      <p class="problem" role="alert" hidden></p>
+      <button class="primary make"></button>
+    </form>
+    <section class="gallery">
+      <h2>Templates</h2>
+      <p>Shown with sample content. The agent suggests the three that suit you, and you can switch whenever you like.</p>
+      <div class="thumbs"></div>
+    </section>
+    <section class="sites" hidden><h2>Your sites</h2><ul class="sheet"></ul></section>
+  </div>
+</template>
+
+<template id="building-view">
+  <section class="sheet building">
+    <h1></h1>
+    <p class="wait"></p>
+    <ol class="steps"></ol>
+    <div class="failed" hidden><p class="problem" role="alert"></p><button class="primary retry">Try again</button> <a href="#/">Start over</a></div>
+  </section>
+</template>
+
+<template id="workspace-view">
+  <div class="workspace" data-pane="edit">
+    <div class="pane-switch"><button data-pane="edit" aria-pressed="true">Edit</button><button data-pane="preview" aria-pressed="false">Preview</button></div>
+    <aside class="sheet editor">
+      <div class="tabs" role="tablist" aria-label="Edit the site">
+        <button role="tab" id="tab-design" aria-controls="panel-design">Design</button>
+        <button role="tab" id="tab-text" aria-controls="panel-text">Text</button>
+        <button role="tab" id="tab-pictures" aria-controls="panel-pictures">Pictures</button>
+        <button role="tab" id="tab-chatbot" aria-controls="panel-chatbot">Chatbot</button>
+      </div>
+      <div role="tabpanel" id="panel-design" aria-labelledby="tab-design"></div>
+      <div role="tabpanel" id="panel-text" aria-labelledby="tab-text" hidden>
+        <form class="revise"><label class="field"><span>Ask for a change</span><textarea name="request" rows="2" maxlength="1000"></textarea></label><button class="secondary">Change it</button></form>
+        <section class="doubts" hidden><h2>Check these</h2><p>The agent couldn't confirm them in your files.</p><ul></ul></section>
+        <form class="content" novalidate><div class="fields"></div></form>
+        <div class="save"><button class="primary" type="button">Save changes</button><button class="link undo" type="button">Undo last change</button></div>
+      </div>
+      <div role="tabpanel" id="panel-pictures" aria-labelledby="tab-pictures" hidden></div>
+      <div role="tabpanel" id="panel-chatbot" aria-labelledby="tab-chatbot" hidden></div>
+    </aside>
+    <section class="stage">
+      <div class="tools">
+        <h1></h1>
+        <div class="sizes" role="group" aria-label="Preview size"><button data-size="desktop" aria-pressed="true">Desktop</button><button data-size="phone" aria-pressed="false">Phone</button></div>
+        <a class="button open" target="_blank" rel="noopener">Open site</a>
+        <details class="download"><summary class="button">Download</summary>
+          <div class="sheet">
+            <a class="page"><strong>Web page only</strong><span>One page and its pictures. Works on any host. No chatbot.</span></a>
+            <a class="full"><strong>With the chatbot</strong><span>Needs a host that runs Python, and a Claude API key. Instructions inside.</span></a>
+          </div>
+        </details>
+      </div>
+      <div class="frame"><iframe title="Preview of the site"></iframe></div>
+    </section>
+  </div>
+</template>
+</body>
+</html>

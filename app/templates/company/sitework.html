@@ -1,0 +1,85 @@
+{# A drawing sheet: an elevation at the top, figures shown as dimensions, contact details in the title block. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts, directions %}
+{% set gallery = ([images.photo] if images.photo else []) + images.gallery %}
+{% block fonts %}family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600{% endblock %}
+{% block style %}
+body { font-family: Barlow, "Segoe UI", sans-serif; font-size: 18px; --line: color-mix(in srgb, var(--ink) 42%, transparent); --grid: color-mix(in srgb, var(--ink) 8%, transparent); background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px var(--bg); padding: clamp(8px, 1.6vw, 24px); }
+h1, h2, h3, .figure { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 600; letter-spacing: -.012em; }
+.sheet { border: 2.5px solid var(--ink); max-width: 1440px; margin: 0 auto; }
+.pad { padding-inline: clamp(16px, 4vw, 60px); }
+header { padding-top: clamp(24px, 4vw, 52px); }
+header .top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 72px); align-items: end; }
+.logo { max-height: 76px; width: auto; margin-bottom: 18px; }
+h1 { font-size: clamp(56px, 10.6vw, 164px); line-height: .84; font-weight: 700; letter-spacing: -.025em; }
+.headline { font: 600 clamp(24px, 2.6vw, 36px)/1.08 "Barlow Condensed", sans-serif; margin-bottom: 12px; }
+.elevation { width: 100%; height: clamp(230px, 34vw, 470px); margin-top: clamp(20px, 3vw, 40px); }
+.elevation * { vector-effect: non-scaling-stroke; } .elevation g { fill: none; stroke: var(--ink); stroke-width: 2; } .elevation .thin { stroke-width: 1; stroke: var(--line); } .elevation .solid { fill: var(--accent); stroke: none; } .elevation .wash { fill: var(--soft); }
+.dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-top: 2.5px solid var(--ink); padding-block: 34px; gap: 28px 0; }
+.dims li { text-align: center; padding-inline: 14px; border-inline: 1.5px solid var(--ink); margin-left: -1.5px; }
+.dims .figure { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; font-size: clamp(34px, 3.6vw, 52px); line-height: 1; margin-inline: -14px; }
+.dims .figure::before, .dims .figure::after { content: ""; height: 11px; background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat; }
+.dims .figure::before { background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat, conic-gradient(from 60deg at 0 50%, var(--ink) 60deg, transparent 0) 0 0 / 11px 11px no-repeat; }
+.dims .figure::after { background: linear-gradient(var(--ink) 0 0) center / 100% 1.5px no-repeat, conic-gradient(from 240deg at 100% 50%, var(--ink) 60deg, transparent 0) 100% 0 / 11px 11px no-repeat; }
+section { border-top: 2.5px solid var(--ink); padding-block: clamp(36px, 5vw, 68px); }
+h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: .95; margin-bottom: clamp(18px, 2.4vw, 32px); }
+h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.06; }
+.schedule { border: 1.5px solid var(--ink); background: var(--soft); } .schedule li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); } .schedule li + li { border-top: 1.5px solid var(--ink); } .schedule li > * { padding: 18px clamp(14px, 1.8vw, 26px); } .schedule p { border-left: 1.5px solid var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 5vw, 80px); } .split p + p { margin-top: 1em; } .notes li + li { margin-top: 20px; } .notes p { margin-top: 4px; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px clamp(20px, 3vw, 44px); } .jobs p { margin-top: 8px; } .jobs .role { font-weight: 600; margin-top: 2px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-bottom: 36px; } .shots img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; outline: 1.5px solid var(--ink); outline-offset: 5px; } .shots { gap: 26px; padding: 6px; }
+.quotes figure + figure { margin-top: 34px; } .quotes blockquote { font: 500 clamp(26px, 3vw, 42px)/1.12 "Barlow Condensed", sans-serif; max-width: 34ch; letter-spacing: -.01em; } .quotes figcaption { margin-top: 12px; color: var(--muted); }
+.ask form { display: flex; border: 2.5px solid var(--ink); margin-top: 18px; background: var(--bg); } .ask input { flex: 1; border: 0; background: none; padding: 15px 18px; } .ask form button { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; padding: 0 30px; } .ask h2 { margin-bottom: 8px; }
+.starters { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 12px; } .starters button { border: 0; background: none; padding: 8px 0; text-decoration: underline; text-align: left; }
+footer { border-top: 2.5px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); }
+.block { border-left: 2.5px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; background: var(--ink); } .block > div { background: var(--bg); padding: 16px 20px; } .block > .full { grid-column: 1 / -1; } .block span { display: block; color: var(--muted); font-size: 15.5px; } .block strong, .block a { font-weight: 600; } .block .figure { font-size: 40px; line-height: 1; }
+@media (max-width: 860px) { header .top, .split, footer { grid-template-columns: minmax(0, 1fr); } footer > :first-child { display: none; } .block { border-left: 0; } }
+@media (max-width: 620px) { .schedule li { grid-template-columns: minmax(0, 1fr); } .schedule p { border: 0; padding-top: 0; } .schedule h3 { padding-bottom: 6px; } .block { grid-template-columns: minmax(0, 1fr); } }
+{% endblock %}
+{% block body %}
+<div class="sheet">
+<header>
+  <div class="top pad">
+    <div>{% if images.logo %}<img class="logo{{ " plate" if dark }}" src="{{ images.logo }}" alt="">{% endif %}<h1>{{ site.name }}</h1></div>
+    <div><p class="headline">{{ site.headline }}</p><p>{{ site.intro }}</p></div>
+  </div>
+  <svg class="elevation" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g class="thin"><path d="M0 385h1200M240 30v372M960 30v372M240 44h720M985 130v240"/><path d="M978 130h14M978 370h14"/>{% for x in range(0, 1200, 24) %}<path d="M{{ x }} 402l16-17"/>{% endfor %}</g>
+    <g><path d="M240 385V190l120-62 120 62v-0l120-62 120 62 120-62 120 62v195z" class="wash"/><path d="M240 190h720M240 262h720M0 385h1200" />
+    {% for x in range(262, 940, 58) %}<path d="M{{ x }} 208h36v38h-36zM{{ x + 18 }} 208v38"/>{% endfor %}{% for x in range(262, 700, 58) %}<path d="M{{ x }} 284h36v52h-36zM{{ x }} 310h36"/>{% endfor %}<path d="M726 385v-94h88v94M770 291v94M842 284h96v52h-96zM874 284v52M906 284v52"/>
+    <path d="M1080 385V70M1100 385V70M1080 70h20M1040 70h150M1080 70l10-34 10 34M1090 36l96 34M1090 36l-46 34"/>{% for y in range(94, 380, 24) %}<path d="M1080 {{ y }}l20-24M1080 {{ y - 24 }}l20 24"/>{% endfor %}<path d="M1168 70v104"/></g>
+    <g class="solid"><path d="M1152 174h32v26h-32zM240 44l14-5v10zM960 44l-14-5v10zM1040 70h14v26h-14z"/></g>
+  </svg>
+</header>
+<main>
+  {% if site.stats %}<ul class="dims pad">{% for stat in site.stats %}<li><p class="figure">{{ stat.value }}</p><p>{{ stat.label }}</p></li>{% endfor %}</ul>{% endif %}
+  {% if site.services %}<section class="pad"><h2>Services</h2><ul class="schedule">{% for service in site.services %}<li><h3>{{ service.name }}</h3><p>{{ service.description }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if site.about or site.strengths %}
+  <section class="pad split">
+    {% if site.about %}<div><h2>About us</h2>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div>{% endif %}
+    {% if site.strengths %}<div><h2>How we work</h2><ul class="notes">{% for item in site.strengths %}<li><h3>{{ item.title }}</h3><p>{{ item.description }}</p></li>{% endfor %}</ul></div>{% endif %}
+  </section>
+  {% endif %}
+  {% if site.work or gallery %}
+  <section class="pad"><h2>Completed work</h2>
+    {% if gallery %}<div class="shots">{% for picture in gallery %}<img src="{{ picture }}" alt="" loading="lazy">{% endfor %}</div>{% endif %}
+    <div class="jobs">{% for item in site.work %}<article><h3>{{ item.name }}</h3><p>{{ item.summary }}</p></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if site.testimonials %}<section class="pad quotes"><h2>From our clients</h2>{% for item in site.testimonials %}<figure><blockquote>{{ item.quote }}</blockquote><figcaption>{{ [item.name, item.role]|select|join(", ") }}</figcaption></figure>{% endfor %}</section>{% endif %}
+  {% if site.team %}<section class="pad"><h2>Team</h2><div class="jobs">{% for person in site.team %}<article><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p><p>{{ person.bio }}</p></article>{% endfor %}</div></section>{% endif %}
+  {% if show_ask %}<section class="pad ask" id="ask">{{ ask("Ask a question", questions, "An AI assistant answers from our company information.") }}</section>{% endif %}
+</main>
+<footer>
+  <div></div>
+  <div class="block">
+    <div class="full"><span>Company</span><strong class="figure">{{ site.name }}</strong></div>
+    {% if site.location %}<div class="full"><span>Address</span><a href="{{ directions(site) }}" target="_blank" rel="noopener">{{ site.location }}</a></div>{% endif %}
+    {% if site.phone %}<div><span>Phone</span><a href="tel:{{ site.phone|tel }}">{{ site.phone }}</a></div>{% endif %}
+    {% if site.email %}<div><span>Email</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>{% endif %}
+    {% if site.hours %}<div class="full"><span>Hours</span><strong>{{ site.hours }}</strong></div>{% endif %}
+    {% for link in site.links %}<div class="full"><span>{{ link.label }}</span><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.url|host }}</a></div>{% endfor %}
+  </div>
+</footer>
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+{# A timetable: years hang in the left column, everything else lines up on the right. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts %}
+{% block fonts %}family=Archivo:wdth,wght@75..125,400..900{% endblock %}
+{% block style %}
+body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, .figure { font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 10px clamp(20px, 4vw, 56px); }
+header { border-top: 14px solid var(--ink); padding-block: 24px clamp(40px, 6vw, 80px); }
+h1 { font-size: clamp(44px, 11vw, 148px); line-height: .88; letter-spacing: -.045em; margin: 0 0 clamp(32px, 6vw, 72px) -.04em; }
+header img { width: 100%; max-width: 260px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 16px; }
+.role { font-weight: 700; font-size: 19px; line-height: 1.3; }
+.intro { font-size: clamp(22px, 2.7vw, 34px); line-height: 1.25; font-weight: 500; letter-spacing: -.012em; }
+.contacts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 28px; font-weight: 600; }
+.stats { background: var(--accent); color: var(--on-accent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px clamp(28px, 5vw, 72px); padding-block: clamp(32px, 4vw, 56px); }
+.stats .figure { font-size: clamp(42px, 6vw, 80px); line-height: .92; }
+.stats .figure + p { margin-top: 10px; font-weight: 500; }
+section h2 { font-size: clamp(28px, 3.4vw, 44px); }
+.block { padding-block: clamp(44px, 6vw, 84px) 0; }
+.block > h2 { border-top: 3px solid var(--ink); padding-top: 14px; margin-bottom: clamp(20px, 3vw, 36px); }
+.entry { border-top: 1px solid var(--ink); padding-block: 18px clamp(24px, 3vw, 40px); }
+.when .figure { display: block; font-size: clamp(36px, 5.4vw, 74px); line-height: .9; font-variant-numeric: tabular-nums; }
+.when span:last-child { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; }
+.entry h3 { font-size: clamp(21px, 2.1vw, 27px); }
+.entry h3 + p { color: var(--muted); margin-top: 4px; }
+.points { margin-top: 14px; max-width: 68ch; }
+.points li { padding-left: 24px; position: relative; margin-top: 8px; }
+.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--accent); }
+.prose { font-size: 19px; max-width: 64ch; }
+.prose p + p { margin-top: 1em; }
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr); gap: 8px clamp(20px, 3vw, 44px); align-items: baseline; }
+.project h3 { font-size: clamp(24px, 2.8vw, 36px); }
+.project p:last-child { color: var(--muted); font-size: 15px; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px clamp(20px, 4vw, 56px); }
+.skills h3 { font-size: 19px; margin-bottom: 8px; }
+.ask { background: var(--soft); margin-top: clamp(48px, 7vw, 96px); padding-block: clamp(40px, 5vw, 72px); }
+.ask form { display: flex; margin-top: 22px; border: 3px solid var(--ink); background: var(--bg); }
+.ask input { flex: 1; border: 0; background: none; padding: 16px 18px; font-size: 19px; }
+.ask form button { border: 0; background: var(--ink); color: var(--bg); padding: 0 28px; font-weight: 700; }
+.starters { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; }
+.starters button { background: none; border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: .2em; text-align: left; }
+footer { background: var(--ink); color: var(--bg); padding-block: clamp(40px, 5vw, 72px) 96px; }
+footer .figure { font-size: clamp(22px, 4.6vw, 64px); line-height: 1; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .row, .project { grid-template-columns: minmax(0, 1fr); }
+  .when { display: flex; align-items: baseline; gap: 14px; }
+}
+{% endblock %}
+{% block body %}
+<header class="wide">
+  <h1>{{ site.name }}</h1>
+  <div class="row">
+    <div>
+      {% if images.photo %}<img src="{{ images.photo }}" alt="{{ site.name }}">{% endif %}
+      <p class="role">{{ site.headline }}</p>
+      <p>{{ site.location }}</p>
+    </div>
+    <div>
+      <p class="intro">{{ site.intro }}</p>
+      <ul class="contacts">{{ contacts(site) }}</ul>
+    </div>
+  </div>
+</header>
+<main>
+  {% if site.stats %}
+  <section class="stats wide" aria-label="Results">
+    {% for stat in site.stats %}<div><p class="figure">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}
+  </section>
+  {% endif %}
+  {% if site.about %}
+  <section class="block wide"><div class="row"><h2>About</h2><div class="prose">{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div></div></section>
+  {% endif %}
+  {% if site.experience %}
+  <section class="block wide">
+    <h2>Experience</h2>
+    {% for job in site.experience %}
+    <article class="entry row">
+      <p class="when"><span class="figure">{{ job.start|year }}</span><span>{{ job|dates }}</span></p>
+      <div>
+        <h3>{{ job.role or job.organization }}</h3>
+        <p>{{ [job.organization, job.location]|select|join(", ") }}</p>
+        <ul class="points">{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if site.projects %}
+  <section class="block wide">
+    <h2>Projects</h2>
+    {% for project in site.projects %}
+    <article class="entry project">
+      <h3>{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+      <p>{{ project.summary }}</p>
+      <p>{{ project.tech|join(", ") }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if site.education or site.achievements %}
+  <section class="block wide">
+    <h2>{{ "Education" if site.education else "Recognition" }}</h2>
+    {% for study in site.education %}
+    <article class="entry row">
+      <p class="when"><span class="figure">{{ (study.end or study.start)|year }}</span><span>{{ study|dates }}</span></p>
+      <div><h3>{{ study.degree or study.institution }}</h3><p>{{ study.institution if study.degree }}</p><p>{{ study.detail }}</p></div>
+    </article>
+    {% endfor %}
+    {% for award in site.achievements %}
+    <article class="entry row">
+      <p class="when"><span class="figure">{{ award.year|year }}</span></p>
+      <div><h3>{{ award.title }}</h3><p>{{ award.issuer }}</p></div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if site.skills %}
+  <section class="block wide">
+    <h2>Skills</h2>
+    <div class="skills">{% for group in site.skills %}<div><h3>{{ group.group or "Skills" }}</h3><ul>{% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}</ul></div>{% endfor %}</div>
+  </section>
+  {% endif %}
+  {% if show_ask %}<section class="ask wide" id="ask">{{ ask("Ask about " ~ site.name|first_name, questions) }}</section>{% endif %}
+</main>
+<footer class="wide">
+  <p class="figure">{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}{{ site.name }}{% endif %}</p>
+  <ul class="contacts">{{ contacts(site) }}</ul>
+</footer>
+{% endblock %}

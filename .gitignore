@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+
+# Sites people make, with their uploaded documents
+data/
+
+.claude/settings.local.json

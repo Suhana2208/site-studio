@@ -1,0 +1,52 @@
+{# The services are the hero: an index in the largest type that fits, each line opening to say more. #}
+{% extends "_base.html" %}
+{% from "_parts.html" import ask, contacts, directions %}
+{% set gallery = ([images.photo] if images.photo else []) + images.gallery %}
+{% block fonts %}family=Funnel+Display:wght@400;500;600;700&amp;family=Host+Grotesk:wght@400;500;600{% endblock %}
+{% block style %}
+body { font-family: "Host Grotesk", "Segoe UI", sans-serif; }
+h1, h2, h3, summary, .figure { font-family: "Funnel Display", "Segoe UI", sans-serif; font-weight: 600; letter-spacing: -.035em; }
+header { background: var(--accent); color: var(--on-accent); padding-block: 24px clamp(40px, 6vw, 88px); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; font-size: 19px; font-weight: 600; } .top img { max-height: 48px; width: auto; background: #fff; border-radius: 6px; padding: 4px; } .top > div { display: flex; align-items: center; gap: 14px; }
+.claim { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 16px clamp(28px, 5vw, 80px); padding-block: clamp(40px, 7vw, 104px) clamp(32px, 5vw, 68px); align-items: end; }
+h1 { font-size: clamp(30px, 3.9vw, 56px); line-height: 1.02; } .claim p { font-size: 19px; max-width: 54ch; }
+details { border-top: 2px solid currentColor; } details:last-child { border-bottom: 2px solid currentColor; }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center; font-size: clamp(33px, 7.1vw, 108px); line-height: .98; letter-spacing: -.05em; padding-block: clamp(12px, 1.5vw, 22px); text-wrap: balance; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: clamp(24px, 4vw, 56px); aspect-ratio: 1; background: linear-gradient(currentColor 0 0) center / 100% clamp(3px, .45vw, 6px) no-repeat, linear-gradient(currentColor 0 0) center / clamp(3px, .45vw, 6px) 100% no-repeat; transition: rotate .25s, background-size .25s; } details[open] summary::after { background-size: 100% clamp(3px, .45vw, 6px), clamp(3px, .45vw, 6px) 0; }
+details p { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; max-width: 58ch; padding-bottom: clamp(20px, 2.6vw, 38px); }
+section { padding-block: clamp(56px, 8vw, 120px) 0; } h2 { font-size: clamp(34px, 4.6vw, 66px); line-height: .98; margin-bottom: clamp(22px, 3vw, 44px); } h3 { font-size: clamp(23px, 2.1vw, 30px); line-height: 1.08; letter-spacing: -.02em; }
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 20px clamp(28px, 5vw, 80px); } .about p:first-child { font-size: clamp(23px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -.015em; } .about p + p { margin-top: 1.2em; font-size: 19px; max-width: 62ch; }
+.stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px clamp(28px, 5vw, 72px); } .stats .figure { font-size: clamp(48px, 5.4vw, 78px); line-height: .9; letter-spacing: -.06em; color: var(--accent); } .stats p + p { margin-top: 8px; }
+.rows li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 8px clamp(24px, 4vw, 64px); padding-block: 22px; border-top: 2px solid var(--ink); } .rows p { max-width: 60ch; } .rows .role { color: var(--muted); }
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 36px clamp(24px, 4vw, 64px); } .cells p { margin-top: 8px; }
+.shots { display: flex; gap: 16px; overflow-x: auto; margin-bottom: 40px; } .shots img { height: clamp(220px, 28vw, 400px); width: auto; max-width: none; flex: none; }
+.quotes { background: var(--soft); margin-top: clamp(56px, 8vw, 120px); padding-block: clamp(48px, 6vw, 92px); display: grid; gap: 48px; } .quotes blockquote { font: 500 clamp(27px, 3.9vw, 58px)/1.06 "Funnel Display", sans-serif; letter-spacing: -.035em; max-width: 24ch; } .quotes figcaption { margin-top: 18px; font-weight: 600; } .quotes span { font-weight: 400; color: var(--muted); } .quotes figure:nth-child(even) { justify-self: end; }
+.ask form { display: flex; border-bottom: 4px solid var(--ink); margin-top: 20px; } .ask input { flex: 1; border: 0; background: none; font-size: clamp(22px, 3vw, 40px); letter-spacing: -.02em; padding: 12px 0; } .ask form button { border: 0; background: none; color: var(--accent); font: 600 clamp(22px, 3vw, 40px) "Funnel Display", sans-serif; padding: 0 0 0 24px; } .ask h2 { margin-bottom: 10px; }
+.starters { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 16px; } .starters button { border: 0; background: none; padding: 9px 0; text-align: left; text-decoration: underline; }
+footer { background: var(--accent); color: var(--on-accent); margin-top: clamp(64px, 9vw, 130px); padding-block: clamp(40px, 5vw, 76px) 110px; } footer p { font-size: clamp(40px, 9.6vw, 148px); line-height: .9; font-family: "Funnel Display", sans-serif; font-weight: 600; letter-spacing: -.055em; } footer ul { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 28px; font-size: 19px; }
+@media (max-width: 780px) { .claim, .about, .rows li { grid-template-columns: minmax(0, 1fr); } }
+{% endblock %}
+{% block body %}
+<header>
+  <div class="wide">
+    <div class="top"><div>{% if images.logo %}<img src="{{ images.logo }}" alt="">{% endif %}<strong>{{ site.name }}</strong></div>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% elif site.phone %}<a href="tel:{{ site.phone|tel }}">{{ site.phone }}</a>{% endif %}</div>
+    <div class="claim"><h1>{{ site.headline or site.name }}</h1><p>{{ site.intro }}</p></div>
+    {% for service in site.services %}<details{% if loop.first %} open{% endif %}><summary>{{ service.name }}</summary><p>{{ service.description }}</p></details>{% endfor %}
+  </div>
+</header>
+<main>
+  {% if site.about %}<section class="about wide"><h2>About</h2><div>{% for text in site.about|paragraphs %}<p>{{ text }}</p>{% endfor %}</div></section>{% endif %}
+  {% if site.stats %}<section class="stats wide" aria-label="In numbers">{% for stat in site.stats %}<div><p class="figure">{{ stat.value }}</p><p>{{ stat.label }}</p></div>{% endfor %}</section>{% endif %}
+  {% if site.work or gallery %}
+  <section class="wide"><h2>Work</h2>
+    {% if gallery %}<div class="shots" tabindex="0" role="region" aria-label="Pictures">{% for picture in gallery %}<img src="{{ picture }}" alt="" loading="lazy">{% endfor %}</div>{% endif %}
+    <ul class="rows">{% for item in site.work %}<li><h3>{{ item.name }}</h3><p>{{ item.summary }}</p></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if site.strengths %}<section class="wide"><h2>What to expect</h2><div class="cells">{% for item in site.strengths %}<article><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>{% endfor %}</div></section>{% endif %}
+  {% if site.testimonials %}<div class="quotes wide">{% for item in site.testimonials %}<figure><blockquote>{{ item.quote }}</blockquote><figcaption>{{ item.name }} <span>{{ item.role }}</span></figcaption></figure>{% endfor %}</div>{% endif %}
+  {% if site.team %}<section class="wide"><h2>People</h2><ul class="rows">{% for person in site.team %}<li><div><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p></div><p>{{ person.bio }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if show_ask %}<section class="ask wide" id="ask">{{ ask("Ask us anything", questions, "An AI assistant answers from our company information.") }}</section>{% endif %}
+</main>
+<footer><div class="wide"><p>{{ site.name }}</p><ul>{{ contacts(site) }}{% if site.location %}<li><a href="{{ directions(site) }}" target="_blank" rel="noopener">{{ site.location }}</a></li>{% endif %}{% if site.hours %}<li>{{ site.hours }}</li>{% endif %}</ul></div></footer>
+{% endblock %}
